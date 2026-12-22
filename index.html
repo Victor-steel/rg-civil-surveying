@@ -77,6 +77,12 @@
               v.setAttribute("webkit-playsinline", "");
               v.src = nextSrc;
               v.load();
+              // Slower, calmer motion (19 Nov): 1 = normal speed. Change this one number to speed it up or slow it down.
+              var VIDEO_SPEED = 0.8;
+              function slowVid() { v.playbackRate = VIDEO_SPEED; v.defaultPlaybackRate = VIDEO_SPEED; }
+              slowVid();
+              v.addEventListener("loadedmetadata", slowVid);
+              v.addEventListener("play", slowVid);
               var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
               function playVid() {
                 if (!rm.matches && v.paused) {
