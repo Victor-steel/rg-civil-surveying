@@ -7847,16 +7847,21 @@ html.is-mobile-welcome .enter-site-btn {
     transition-delay: 125ms;
   }
 
+  /* Lock mouse interaction on service tiles until the 360° needle sweep finishes revealing all 6 */
+  .compass-field.is-motion-armed:not(.is-motion-settled) .quad {
+    pointer-events: none;
+  }
+
   /* Soft golden radar arc highlight while needle sweeps past each slice */
   .compass-field .quad::after {
     transition: opacity 420ms ease;
   }
   .compass-field .quad.is-calibrating {
-    --shade: 0.76;
-    --glow: 0.22;
+    --shade: 0.62;
+    --glow: 0.24;
   }
   .compass-field .quad.is-calibrating::after {
-    opacity: 0.95;
+    opacity: 1;
   }
   .compass-field.is-motion-armed.is-motion-settled.has-aim .quad.is-wedge-live:not(.is-aimed) {
     opacity: 0.42 !important;
@@ -8027,12 +8032,16 @@ html.is-mobile-welcome .enter-site-btn {
 /* No more dimming of the other five: every service stays readable */
 .compass-field.wedges-v2.has-aim .quad:not(.is-aimed),
 .compass-field.wedges-v2.is-motion-armed.is-motion-settled.has-aim .quad.is-wedge-live:not(.is-aimed) { opacity: 1 !important; }
-/* Calmer photos: one even shade on every wedge so text reads the same everywhere */
+/* Calmer idle shade, while aimed/calibrating wedge lights up cleanly as the needle points at it */
 @media (min-width: 1100px) {
-  .wedges-v2 .quad,
+  .wedges-v2 .quad { --shade: .84; --glow: 0; }
   .wedges-v2 .quad:hover,
-  .wedges-v2 .quad.is-aimed { --shade: .82; }
-  .wedges-v2 .quad.is-aimed .quad-title { color: var(--yellow); }
+  .wedges-v2 .quad.is-aimed,
+  .wedges-v2 .quad.is-calibrating { --shade: .62; --glow: .24; }
+  .wedges-v2 .quad.is-aimed::after,
+  .wedges-v2 .quad.is-calibrating::after { opacity: 1; }
+  .wedges-v2 .quad.is-aimed .quad-title,
+  .wedges-v2 .quad.is-calibrating .quad-title { color: var(--yellow); }
   .wedges-v2 .quad-n .quad-desc, .wedges-v2 .quad-s .quad-desc { margin-inline: auto; text-align: center; }
   .wedges-v2 .quad-ne .quad-desc, .wedges-v2 .quad-se .quad-desc { margin-left: auto; }
 }
